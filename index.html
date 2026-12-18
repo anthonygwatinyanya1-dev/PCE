@@ -1,88 +1,1430 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="An interactive student project exploring wireless communication from 1G to the speculative future of 7G.">
-<title>Wireless Evolution | 1G to 7G</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--bg:#07111f;--panel:#0e1c2e;--panel2:#12243a;--text:#edf5ff;--muted:#9db0c7;--cyan:#55e6e0;--blue:#6e9bff;--purple:#b28cff;--line:#203650;--orange:#ffbd69}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#152b4b 0,transparent 36%),var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
-header{position:sticky;top:0;z-index:20;background:#07111fe8;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;letter-spacing:.08em}.brand span{color:var(--cyan)}nav{display:flex;gap:22px;align-items:center}nav a{font-size:.83rem;color:var(--muted)}nav a:hover{color:var(--cyan)}.menu{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:9px}
-.hero{padding:94px 0 72px;position:relative;overflow:hidden}.eyebrow,.mono{font-family:"DM Mono",monospace;text-transform:uppercase;letter-spacing:.13em;font-size:.72rem;color:var(--cyan)}h1{font-size:clamp(2.8rem,7vw,6.2rem);line-height:.99;letter-spacing:-.065em;margin:18px 0 22px;max-width:850px}h1 em{font-style:normal;color:var(--cyan)}.lead{font-size:1.1rem;color:var(--muted);max-width:690px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;padding:12px 18px;border-radius:10px;font-weight:800;font-size:.88rem;border:1px solid var(--line)}.primary{background:var(--cyan);color:#06131d;border-color:var(--cyan)}.secondary:hover{border-color:var(--cyan)}.orbit{position:absolute;width:370px;height:370px;border:1px solid #55e6e033;border-radius:50%;right:2%;top:70px;pointer-events:none}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #6e9bff55;border-radius:50%;inset:38px}.orbit:after{inset:82px;border-color:#b28cff55}.orbit i{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--cyan);box-shadow:0 0 25px var(--cyan);top:54px;left:54px}
-section{padding:72px 0;border-top:1px solid #20365080}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}.section-head h2{font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.045em;margin:7px 0}.section-head p{color:var(--muted);max-width:480px;margin:0}.timeline{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;margin:26px 0 22px}.time-btn{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:14px 8px;border-radius:12px;cursor:pointer;font:700 1rem Manrope;transition:.2s}.time-btn small{display:block;font: .65rem "DM Mono";margin-top:4px}.time-btn.active,.time-btn:hover{background:#123044;border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
-.detail{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;background:linear-gradient(135deg,#10243a,#0b1929);border:1px solid var(--line);border-radius:20px;padding:28px}.detail h3{font-size:2rem;margin:4px 0}.detail p{color:var(--muted)}.tag{display:inline-block;padding:5px 9px;border-radius:30px;background:#55e6e018;color:var(--cyan);font: .68rem "DM Mono";letter-spacing:.06em}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#071522;border:1px solid var(--line);border-radius:12px;padding:15px}.stat b{display:block;font-size:1.1rem}.stat small{color:var(--muted);font-size:.75rem}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:21px}.card h3{margin:8px 0}.card p,.card li{color:var(--muted);font-size:.91rem}.card ul{padding-left:19px;margin-bottom:0}.icon{font-size:1.5rem}.comparison{overflow-x:auto;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:760px;background:var(--panel);font-size:.87rem}th,td{text-align:left;padding:14px;border-bottom:1px solid var(--line)}th{font-family:"DM Mono";font-size:.7rem;color:var(--cyan);text-transform:uppercase}td{color:var(--muted)}td:first-child{color:var(--text);font-weight:800}tr:last-child td{border:0}.note{color:var(--muted);font-size:.8rem;margin-top:12px}.future{display:grid;grid-template-columns:1fr 1fr;gap:16px}.future .card{min-height:230px}.status{font: .68rem "DM Mono";padding:5px 8px;border-radius:5px;background:#ffbd691c;color:var(--orange)}.status.spec{background:#b28cff1c;color:var(--purple)}.quiz{background:linear-gradient(135deg,#122b40,#10182c);border:1px solid #31516c;border-radius:20px;padding:28px}.quiz h3{margin-top:0}.quiz button{display:block;width:100%;text-align:left;background:#0b1b2b;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:9px;margin:9px 0;cursor:pointer}.quiz button:hover{border-color:var(--cyan)}#feedback{color:var(--cyan);font-weight:700;min-height:28px}
-.sources a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}.sources li{margin:10px 0;color:var(--muted)}footer{padding:30px 0;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}.reveal{opacity:0;transform:translateY(18px);transition:.6s}.reveal.show{opacity:1;transform:none}
-@media(max-width:800px){nav{display:none;position:absolute;top:70px;left:0;right:0;background:#07111f;padding:18px 4%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.orbit{opacity:.22;right:-190px}.timeline{grid-template-columns:repeat(4,1fr)}.detail{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}.section-head{display:block}.future{grid-template-columns:1fr}}
-@media(max-width:520px){.hero{padding:70px 0 55px}.timeline{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:1fr}.detail{padding:20px}.stats{grid-template-columns:1fr 1fr}section{padding:55px 0}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spectrum Pulse: Evolution of Wireless Communication (1G to 7G)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#070B14',
+                        slateDark: '#0F172A',
+                        cardDark: '#131C31',
+                        cyanPulse: '#06B6D4',
+                        amberGold: '#F59E0B',
+                        ultraviolet: '#A855F7',
+                        magentaPulse: '#EC4899'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle grid background and scrollbar styling */
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        .hero-grid {
+            background-color: #070B14;
+            background-image: 
+                linear-gradient(to right, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.08) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+        .glow-cyan {
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.25);
+        }
+        .glow-purple {
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.25);
+        }
+        /* Hide scrollbars cleanly for horizontal timeline */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulseSlow {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        .animate-pulse-slow {
+            animation: pulseSlow 3s infinite ease-in-out;
+        }
+    </style>
 </head>
-<body>
-<header><div class="wrap nav"><a class="brand" href="#home">W<span>/</span>E <span>●</span></a><button class="menu" id="menu">Menu</button><nav id="nav"><a href="#timeline">Timeline</a><a href="#technologies">Technologies</a><a href="#comparison">Compare</a><a href="#future">Future</a><a href="#quiz">Quiz</a><a href="#references">References</a></nav></div></header>
-<main>
-<div class="hero wrap" id="home"><div class="orbit"><i></i></div><div class="eyebrow">A student guide · Mobile networks</div><h1>Wireless<br><em>Evolution.</em></h1><p class="lead">From the first analogue mobile calls to intelligent, globally connected systems. Explore how each generation changed the way people communicate—and what may come next.</p><div class="hero-actions"><a class="btn primary" href="#timeline">Explore the generations ↘</a><a class="btn secondary" href="#comparison">View comparison</a></div><p class="mono" style="margin-top:42px">01 — 07 / CONNECTIVITY THROUGH TIME</p></div>
+<body class="font-sans antialiased selection:bg-cyan-500 selection:text-white">
 
-<section id="timeline"><div class="wrap"><div class="section-head"><div><div class="eyebrow">01 / Interactive timeline</div><h2>Seven generations. One connected story.</h2></div><p>Select a generation to explore its role, technology, typical capabilities and trade-offs.</p></div>
-<div class="timeline" id="timelineButtons"></div><div class="detail" id="generationDetail" aria-live="polite"></div></div></section>
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur-md border-b border-slate-800 text-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-bold tracking-tight text-white text-base sm:text-lg block leading-none">SPECTRUM PULSE</span>
+                        <span class="font-mono text-[10px] text-cyan-400 tracking-widest uppercase">1G → 7G Observatory</span>
+                    </div>
+                </a>
 
-<section id="technologies"><div class="wrap"><div class="section-head"><div><div class="eyebrow">02 / What changed?</div><h2>Technology in everyday life</h2></div><p>Each generation builds on advances in radio access, network architecture, spectrum use and the services people can access.</p></div>
-<div class="cols">
-<article class="card"><div class="icon">📞</div><h3>Voice to data</h3><p>1G focused on analogue voice. Digital 2G improved capacity and introduced text messaging. 3G and later generations made mobile internet central.</p></article>
-<article class="card"><div class="icon">📡</div><h3>Smarter radio systems</h3><p>Digital modulation, improved coding, OFDM, MIMO and beamforming help networks use spectrum more efficiently and serve more devices.</p></article>
-<article class="card"><div class="icon">🌐</div><h3>Connected ecosystems</h3><p>Mobile networks now support video, cloud services, industrial sensors, connected transport and mission-critical applications—with different performance needs.</p></article>
-</div></div></section>
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                    <a href="#hero" class="hover:text-cyan-400 transition-colors">Wave Lab</a>
+                    <a href="#explorer" class="hover:text-cyan-400 transition-colors">1G–7G Timeline</a>
+                    <a href="#comparison" class="hover:text-cyan-400 transition-colors">Compare & Speed Race</a>
+                    <a href="#frontier" class="hover:text-purple-400 transition-colors">6G vs. 7G Frontier</a>
+                    <a href="#quiz" class="hover:text-amber-400 transition-colors">Knowledge Check</a>
+                    <a href="#references" class="hover:text-cyan-400 transition-colors">References</a>
+                </nav>
 
-<section id="comparison"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / Side by side</div><h2>Generation comparison</h2></div><p>Values are representative rather than universal. Performance depends on spectrum, deployment, device and network conditions.</p></div>
-<div class="comparison"><table><thead><tr><th>Generation</th><th>Era (approx.)</th><th>Core technology</th><th>Typical headline capability</th><th>Main service</th></tr></thead><tbody>
-<tr><td>1G</td><td>1980s</td><td>Analogue cellular (e.g. AMPS)</td><td>Voice only; low data capability</td><td>Mobile voice</td></tr>
-<tr><td>2G</td><td>1990s</td><td>GSM, IS-95 CDMA</td><td>Digital voice; data from kb/s range</td><td>Voice, SMS</td></tr>
-<tr><td>3G</td><td>2000s</td><td>UMTS/WCDMA, CDMA2000</td><td>Hundreds of kb/s to multi-Mb/s with enhancements</td><td>Web, email, video calling</td></tr>
-<tr><td>4G</td><td>2010s</td><td>LTE / LTE-Advanced, OFDM, MIMO</td><td>Broadband; peak targets up to 1 Gb/s (IMT-Advanced)</td><td>Streaming, apps, VoLTE</td></tr>
-<tr><td>5G</td><td>2020s</td><td>5G NR, massive MIMO, network slicing</td><td>IMT-2020 peak targets: 20 Gb/s downlink, 10 Gb/s uplink</td><td>Enhanced broadband, IoT, low-latency uses</td></tr>
-<tr><td>6G</td><td>Expected around 2030</td><td>Under research; AI-native, integrated sensing, new spectrum</td><td>Targets and scenarios are still being studied</td><td>Potential immersive, sensing and ubiquitous services</td></tr>
-<tr><td>7G</td><td>Unknown / speculative</td><td>No agreed standard or defined architecture</td><td>No established data-rate or frequency figures</td><td>Hypothetical future connectivity</td></tr>
-</tbody></table></div><p class="note">Important: Do not treat peak standards targets as everyday user speeds. There is no globally agreed single frequency band or data rate for an entire generation.</p></div></section>
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
 
-<section id="future"><div class="wrap"><div class="section-head"><div><div class="eyebrow">04 / Looking ahead</div><h2>The future is still being designed.</h2></div><p>Separate active research and standardization from ideas that remain speculative.</p></div>
-<div class="future">
-<article class="card"><span class="status">RESEARCH & STANDARDIZATION</span><h3>6G / IMT-2030</h3><p>6G research is exploring networks expected to support new combinations of communication, sensing and computing. The ITU has defined an IMT-2030 framework, but detailed technical standards and commercial systems are not yet finalized.</p><ul><li>AI-native network management</li><li>Integrated sensing and communication</li><li>More immersive communications</li><li>Closer integration of terrestrial and non-terrestrial networks</li><li>Research into higher-frequency spectrum, including sub-THz ranges</li></ul></article>
-<article class="card"><span class="status spec">SPECULATIVE — NOT A STANDARD</span><h3>7G / Beyond 6G</h3><p>“7G” is currently a speculative label, not an established generation with agreed specifications. Ideas sometimes discussed include highly integrated space, aerial and ground networks, autonomous network intelligence and seamless global coverage.</p><ul><li>Possible satellite–terrestrial integration</li><li>Potentially more autonomous network operation</li><li>New forms of human–machine interaction</li><li>Major challenges: energy, cost, security, spectrum and regulation</li></ul></article>
-</div></div></section>
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobileMenu" class="hidden md:hidden bg-slateDark border-b border-slate-800 px-4 pt-2 pb-4 space-y-2 text-sm">
+            <a href="#hero" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">1. Live Wave Lab</a>
+            <a href="#explorer" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">2. Interactive 1G–7G Timeline</a>
+            <a href="#comparison" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">3. Compare & Speed Race</a>
+            <a href="#frontier" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-purple-300">4. 6G R&D vs. 7G Speculative</a>
+            <a href="#quiz" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-amber-300">5. Telecom Literacy Quiz</a>
+            <a href="#references" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">6. Standards & References</a>
+        </div>
+    </header>
 
-<section id="quiz"><div class="wrap"><div class="section-head"><div><div class="eyebrow">05 / Check your understanding</div><h2>Quick knowledge check</h2></div><p>Try this short interactive question to test what you have learned.</p></div>
-<div class="quiz"><h3>Which generation first made digital mobile communication mainstream and introduced SMS?</h3><button data-answer="wrong">1G</button><button data-answer="correct">2G</button><button data-answer="wrong">4G</button><button data-answer="wrong">5G</button><div id="feedback" role="status"></div></div></div></section>
+    <!-- SECTION 1: HERO & LIVE ELECTROMAGNETIC WAVE VISUALIZER -->
+    <section id="hero" class="hero-grid text-white pt-10 pb-16 lg:pt-14 lg:pb-20 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                
+                <!-- Left Column: Title & Overview -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-xs font-mono text-cyan-300">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        WIRELESS TELECOMMUNICATIONS EVOLUTION
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                        From Analog Voice to <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400">Quantum Space-Mesh</span>
+                    </h1>
+                    
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Explore four decades of mobile radio engineering—and peer into the next two. Inspect carrier frequencies, modulation breakthroughs, latency drops, and the boundary between <span class="text-amber-400 font-semibold">established standards (1G–5G)</span>, <span class="text-cyan-400 font-semibold">active R&amp;D (6G)</span>, and <span class="text-purple-400 font-semibold">speculative concepts (7G)</span>.
+                    </p>
 
-<section id="references" class="sources"><div class="wrap"><div class="section-head"><div><div class="eyebrow">06 / Further reading</div><h2>References & reliable sources</h2></div><p>Use standards bodies and technical organizations for verified definitions and framework information.</p></div>
-<ol>
-<li><a href="https://www.itu.int/rec/R-REC-M.2083/en" target="_blank" rel="noopener">ITU-R Recommendation M.2083 — IMT vision for 2020 and beyond (5G framework).</a></li>
-<li><a href="https://www.itu.int/rec/R-REC-M.2150/en" target="_blank" rel="noopener">ITU-R Recommendation M.2150 — Detailed specifications of IMT-2020.</a></li>
-<li><a href="https://www.itu.int/imt-2030" target="_blank" rel="noopener">International Telecommunication Union — IMT-2030 (6G) framework and activities.</a></li>
-<li><a href="https://www.3gpp.org/" target="_blank" rel="noopener">3GPP — Mobile telecommunications standards and technical specifications.</a></li>
-<li><a href="https://www.gsma.com/about-us/regions/asia-pacific/" target="_blank" rel="noopener">GSMA — Mobile industry research and regional reports.</a></li>
-<li><a href="https://www.itu.int/" target="_blank" rel="noopener">ITU — International standards and telecommunications publications.</a></li>
-</ol>
-<p class="note">Prepared as an educational overview. Historical launch dates vary by country and operator. Frequency allocations differ by region and are not listed as single universal values because each generation uses multiple bands.</p>
-</div></section>
-</main>
-<footer><div class="wrap">WIRELESS EVOLUTION / 1G → 7G <span style="float:right">Educational project · 2026</span><p>Designed to explain established mobile generations and distinguish future research from speculation.</p></div></footer>
-<script>
-const generations=[
-{g:"1G",era:"1980s",title:"The first mobile voice networks",status:"ESTABLISHED TECHNOLOGY",desc:"First-generation cellular systems used analogue radio to carry voice calls. They made mobile telephony possible, but offered limited capacity, weak security and no practical mobile data service.",tech:"Analogue FM cellular systems (e.g. AMPS, NMT, TACS)",freq:"Varied by country; commonly around 800–900 MHz",rate:"Voice only; no standardized consumer data rate",uses:"Car-phone and early handheld voice calls",pros:"Mobility; first wide-area cellular architecture",cons:"Low capacity, poor voice quality, limited security, inefficient spectrum use"},
-{g:"2G",era:"1990s",title:"Digital mobile communication",status:"ESTABLISHED TECHNOLOGY",desc:"Second-generation systems replaced analogue voice with digital transmission. GSM and IS-95 CDMA improved spectral efficiency and enabled services such as SMS and basic data.",tech:"GSM / TDMA, IS-95 CDMA; later GPRS and EDGE",freq:"Common bands include 850, 900, 1800 and 1900 MHz (region-dependent)",rate:"From about 9.6 kb/s initially; GPRS/EDGE increased data capability",uses:"Digital voice, SMS, basic email and low-rate data",pros:"Better capacity, improved security, SMS, international roaming",cons:"Slow data compared with later generations; limited multimedia"},
-{g:"3G",era:"2000s",title:"The mobile internet arrives",status:"ESTABLISHED TECHNOLOGY",desc:"3G introduced higher-rate packet data and supported a much broader range of internet services. Enhancements such as HSPA increased performance over the original systems.",tech:"UMTS/WCDMA, CDMA2000; HSPA/HSPA+",freq:"Often around 1.9–2.1 GHz, with other bands used regionally",rate:"Hundreds of kb/s initially; enhanced systems reached multi-Mb/s and beyond",uses:"Web browsing, email, maps, app data and video calling",pros:"Usable mobile internet; richer services; greater data capacity",cons:"Higher power use and network complexity; slower than 4G/5G"},
-{g:"4G",era:"2010s",title:"Mobile broadband becomes everyday",status:"ESTABLISHED TECHNOLOGY",desc:"4G LTE moved mobile networks toward an all-IP broadband architecture. LTE-Advanced added capabilities such as carrier aggregation and advanced MIMO.",tech:"LTE / LTE-Advanced; OFDM/OFDMA, MIMO, all-IP core",freq:"Many bands, commonly from below 1 GHz to several GHz",rate:"IMT-Advanced peak targets: 1 Gb/s low mobility and 100 Mb/s high mobility",uses:"HD video, social media, cloud apps, online gaming and VoLTE",pros:"Much higher throughput, lower latency than 3G, strong app ecosystem",cons:"Coverage and speed vary; dense capacity can require many sites"},
-{g:"5G",era:"2020s",title:"A platform for connected industries",status:"ESTABLISHED TECHNOLOGY",desc:"5G New Radio supports enhanced mobile broadband, massive machine-type communication and ultra-reliable low-latency communication use cases. Actual support varies by network deployment.",tech:"5G NR, OFDM, massive MIMO, beamforming, network slicing",freq:"Low-band, mid-band and mmWave; exact allocations vary by country",rate:"IMT-2020 peak targets: 20 Gb/s downlink and 10 Gb/s uplink",uses:"Fast broadband, industrial IoT, fixed wireless access, connected transport",pros:"Higher capacity, flexible service design, potential for lower latency",cons:"Uneven coverage; mmWave range is limited; rollout is expensive"},
-{g:"6G",era:"Expected around 2030",title:"Researching the next frontier",status:"FUTURE RESEARCH — NOT YET COMMERCIAL",desc:"6G is being studied under the ITU IMT-2030 framework. Research explores combining communication with sensing, AI, computing and broader connectivity. Final specifications are still in development.",tech:"Candidate concepts: AI-native networks, integrated sensing, advanced radio and non-terrestrial integration",freq:"Candidate research includes upper mid-band and sub-THz; no universal 6G allocation",rate:"No final standardized 6G data rate; proposed targets are research goals",uses:"Potential immersive services, sensing, digital twins and wider coverage",pros:"Could combine connectivity, sensing and computing more closely",cons:"Unsettled standards; major spectrum, energy, cost and security challenges"},
-{g:"7G",era:"Unknown",title:"A speculative connected future",status:"SPECULATIVE CONCEPT — NO STANDARD",desc:"7G is not an officially defined mobile generation. Discussions are imaginative projections about what might follow 6G; there are no agreed technical requirements, frequency bands or deployment dates.",tech:"No agreed technology. Ideas may include autonomous networks and integrated space, aerial and terrestrial links",freq:"Unknown; no assigned 7G frequency range",rate:"Unknown; no established data-rate target",uses:"Hypothetical global connectivity and advanced machine-to-machine interaction",pros:"Could inspire long-term research questions",cons:"Entirely uncertain; feasibility, regulation, affordability and sustainability unknown"}
-];
-const buttons=document.getElementById('timelineButtons'),detail=document.getElementById('generationDetail');
-function render(i){const x=generations[i];document.querySelectorAll('.time-btn').forEach((b,j)=>b.classList.toggle('active',j===i));detail.innerHTML=`<div><span class="tag">${x.status}</span><h3>${x.g} — ${x.title}</h3><p>${x.desc}</p><p><b>Underlying technology:</b> ${x.tech}</p><p><b>Applications:</b> ${x.uses}</p></div><div class="stats"><div class="stat"><small>ERA</small><b>${x.era}</b></div><div class="stat"><small>FREQUENCIES</small><b style="font-size:.9rem">${x.freq}</b></div><div class="stat"><small>DATA RATE</small><b style="font-size:.9rem">${x.rate}</b></div><div class="stat"><small>ADVANTAGES</small><b style="font-size:.85rem">${x.pros}</b></div><div class="stat" style="grid-column:1/-1"><small>LIMITATIONS</small><b style="font-size:.85rem">${x.cons}</b></div></div>`}
-generations.forEach((g,i)=>{const b=document.createElement('button');b.className='time-btn';b.innerHTML=`${g.g}<small>${g.era}</small>`;b.addEventListener('click',()=>render(i));buttons.appendChild(b)});render(0);
-document.getElementById('menu').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
-document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
-document.querySelectorAll('.quiz button').forEach(b=>b.addEventListener('click',()=>{document.getElementById('feedback').textContent=b.dataset.answer==='correct'?'Correct! 2G introduced mainstream digital cellular communication and SMS.':'Not quite. Think of the generation that introduced digital GSM networks and text messaging.';}));
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.card,.section-head,.quiz').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
-</script>
-</body></html>
+                    <!-- Status Legend Pills -->
+                    <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono">
+                        <span class="px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/40 text-amber-300">● 1G–5G: Commercial</span>
+                        <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 border border-cyan-500/40 text-cyan-300">● 6G: IMT-2030 R&amp;D</span>
+                        <span class="px-2.5 py-1 rounded-md bg-purple-500/15 border border-purple-500/40 text-purple-300">● 7G: Speculative</span>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <a href="#explorer" class="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-cyan-500/25">
+                            Explore 1G–7G Timeline ↓
+                        </a>
+                        <a href="#comparison" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition-all">
+                            Run Speed Race Simulator
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive HTML5 Waveform Visualizer -->
+                <div class="lg:col-span-7">
+                    <div class="bg-cardDark border border-slate-700/80 rounded-2xl p-4 sm:p-6 shadow-2xl glow-cyan">
+                        <!-- Top Telemetry Bar -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <span id="waveBadge" class="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                                    ESTABLISHED COMMERCIAL
+                                </span>
+                                <span id="waveGenTitle" class="font-bold text-white text-sm sm:text-base">5G NR (New Radio)</span>
+                            </div>
+                            <span id="waveModulation" class="font-mono text-xs text-cyan-400">Massive MIMO • mmWave OFDMA</span>
+                        </div>
+
+                        <!-- Responsive Canvas Container -->
+                        <div class="relative w-full h-56 sm:h-64 rounded-xl overflow-hidden bg-obsidian border border-slate-800">
+                            <canvas id="spectrumCanvas" class="w-full h-full block"></canvas>
+                            
+                            <!-- Overlay Telemetry Readout -->
+                            <div class="absolute top-3 left-3 bg-slate-950/80 backdrop-blur-sm border border-slate-800 rounded-lg px-3 py-2 font-mono text-xs space-y-1 pointer-events-none">
+                                <div class="text-slate-400">SPECTRUM BAND: <span id="canvasFreq" class="text-white font-semibold">Sub-6 GHz &amp; 24–100 GHz</span></div>
+                                <div class="text-slate-400">PEAK THROUGHPUT: <span id="canvasRate" class="text-cyan-400 font-semibold">Up to 20 Gbps</span></div>
+                                <div class="text-slate-400">AIR LATENCY: <span id="canvasLatency" class="text-emerald-400 font-semibold">1 – 4 ms</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Generation Selector Buttons for Canvas -->
+                        <div class="mt-4">
+                            <div class="flex items-center justify-between text-xs text-slate-400 font-mono mb-2">
+                                <span>SELECT GENERATION TO SIMULATE CARRIER WAVE:</span>
+                                <span class="hidden sm:inline">Click any node</span>
+                            </div>
+                            <div id="waveSelectorBtns" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE GENERATION EXPLORER & TIMELINE (1G TO 7G) -->
+    <section id="explorer" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-600">Chronological Architecture</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-1">
+                    Interactive Generation Explorer (1G – 7G)
+                </h2>
+                <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+                    Click through each milestone on the timeline to inspect operating frequencies, core radio technologies, advantages, technical bottlenecks, and real-world applications.
+                </p>
+            </div>
+
+            <!-- Toggle View Mode: Single Dashboard vs. Full Feed -->
+            <div class="flex items-center bg-slate-200/80 p-1 rounded-xl self-start md:self-auto">
+                <button id="btnViewInteractive" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all">
+                    Interactive Explorer
+                </button>
+                <button id="btnViewAllFeed" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                    View All 1G–7G Feed
+                </button>
+            </div>
+        </div>
+
+        <!-- Horizontal Interactive Timeline Bar -->
+        <div id="timelineBarContainer" class="mb-8">
+            <div class="relative bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 shadow-sm overflow-x-auto no-scrollbar">
+                <div id="timelineNodes" class="grid grid-cols-7 min-w-[680px] gap-2">
+                    <!-- Populated dynamically via JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- SINGLE GENERATION DASHBOARD VIEW -->
+        <div id="singleGenDashboard" class="transition-all duration-300">
+            <!-- Populated dynamically via JavaScript -->
+        </div>
+
+        <!-- ALL GENERATIONS SEQUENTIAL FEED VIEW (Hidden by default) -->
+        <div id="allGensFeed" class="hidden space-y-8">
+            <!-- Populated dynamically via JavaScript -->
+        </div>
+    </section>
+
+    <!-- SECTION 3: GENERATION COMPARISON & DOWNLOAD RACE SIMULATOR -->
+    <section id="comparison" class="py-14 sm:py-20 bg-slate-900 text-white border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+            
+            <!-- Header -->
+            <div class="max-w-3xl">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Quantitative Benchmarking</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold mt-1">
+                    Cross-Generation Comparison &amp; Throughput Lab
+                </h2>
+                <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                    Compare any two wireless generations head-to-head or simulate real-world file transfer speeds across 40+ years of wireless engineering.
+                </p>
+            </div>
+
+            <!-- Interactive Sub-Module A: Side-by-Side Duel & Speed Race -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Head-to-Head Comparator (5 cols) -->
+                <div class="lg:col-span-5 bg-cardDark border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-lg text-white">Head-to-Head Comparator</h3>
+                            <span class="font-mono text-xs px-2.5 py-1 rounded bg-slate-800 text-cyan-400">Delta Analysis</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-3 mb-5">
+                            <div>
+                                <label for="compareGenA" class="block font-mono text-xs text-slate-400 mb-1">BASELINE (GEN A)</label>
+                                <select id="compareGenA" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm font-semibold text-white focus:border-cyan-400 focus:outline-none">
+                                    <!-- Options populated via JS -->
+                                </select>
+                            </div>
+                            <div>
+                                <label for="compareGenB" class="block font-mono text-xs text-slate-400 mb-1">TARGET (GEN B)</label>
+                                <select id="compareGenB" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm font-semibold text-white focus:border-cyan-400 focus:outline-none">
+                                    <!-- Options populated via JS -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="headToHeadResult" class="space-y-3">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-800 text-xs text-slate-400 font-mono">
+                        * 6G metrics reflect ITU-R IMT-2030 targets; 7G metrics reflect theoretical research projections.
+                    </div>
+                </div>
+
+                <!-- Interactive File Download Race Simulator (7 cols) -->
+                <div class="lg:col-span-7 bg-cardDark border border-slate-800 rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <div>
+                            <h3 class="font-bold text-lg text-white">Real-World Payload Transfer Race</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Select a digital payload to simulate peak theoretical download times from 1G to 7G.</p>
+                        </div>
+                        <button id="startRaceBtn" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition-all shrink-0">
+                            ▶ Run Transfer Simulation
+                        </button>
+                    </div>
+
+                    <!-- Payload Selector Pills -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6" id="payloadSelector">
+                        <button data-mb="50" data-label="50 MB High-Res Music Album" class="payload-btn active text-left p-3 rounded-xl border border-cyan-500 bg-cyan-500/10 transition-all">
+                            <div class="font-mono text-xs text-cyan-400 font-bold">50 MB</div>
+                            <div class="text-xs text-slate-200 font-medium mt-0.5">Lossless Audio Album</div>
+                        </button>
+                        <button data-mb="4096" data-label="4 GB Ultra-HD 4K Movie" class="payload-btn text-left p-3 rounded-xl border border-slate-700 bg-slate-900/60 hover:border-slate-500 transition-all">
+                            <div class="font-mono text-xs text-amber-400 font-bold">4 GB (4,096 MB)</div>
+                            <div class="text-xs text-slate-200 font-medium mt-0.5">4K HDR Feature Film</div>
+                        </button>
+                        <button data-mb="102400" data-label="100 GB Holographic Digital Twin" class="payload-btn text-left p-3 rounded-xl border border-slate-700 bg-slate-900/60 hover:border-slate-500 transition-all">
+                            <div class="font-mono text-xs text-purple-400 font-bold">100 GB (102,400 MB)</div>
+                            <div class="text-xs text-slate-200 font-medium mt-0.5">6G/7G Volumetric Holostream</div>
+                        </button>
+                    </div>
+
+                    <!-- Progress Bars Container -->
+                    <div id="raceBarsContainer" class="space-y-3">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Master Comparison Matrix Table -->
+            <div class="bg-cardDark border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                <div class="p-5 sm:p-6 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-bold text-lg text-white">Master Technical Specification Matrix (1G – 7G)</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Filter by deployment status to distinguish commercial standards from research projections.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button data-filter="all" class="table-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-cyan-500 text-slate-950">All (7)</button>
+                        <button data-filter="commercial" class="table-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-300 hover:bg-slate-700">Established (1G–5G)</button>
+                        <button data-filter="future" class="table-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-300 hover:bg-slate-700">R&amp;D &amp; Speculative (6G–7G)</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[820px]">
+                        <thead>
+                            <tr class="bg-slate-950/70 text-slate-400 font-mono text-xs uppercase border-b border-slate-800">
+                                <th class="py-3.5 px-4">Gen</th>
+                                <th class="py-3.5 px-4">Era &amp; Status</th>
+                                <th class="py-3.5 px-4">Operating Frequency</th>
+                                <th class="py-3.5 px-4">Peak Data Rate</th>
+                                <th class="py-3.5 px-4">Latency</th>
+                                <th class="py-3.5 px-4">Core Access / Switching</th>
+                                <th class="py-3.5 px-4">Primary Milestone</th>
+                            </tr>
+                        </thead>
+                        <tbody id="masterTableBody" class="divide-y divide-slate-800/80 text-sm">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 4: THE FRONTIER — 6G R&D vs. 7G SPECULATIVE HORIZONS -->
+    <section id="frontier" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Scientific Epistemology Disclaimer Banner -->
+        <div class="mb-10 rounded-2xl bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 text-white p-5 sm:p-6 border border-purple-500/40 shadow-lg">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-purple-500/20 border border-purple-400/40 flex items-center justify-center shrink-0 text-purple-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-mono text-xs uppercase tracking-wider text-purple-300 font-bold">Scientific &amp; Standards Boundary Notice</span>
+                    </div>
+                    <p class="text-sm text-slate-200 mt-1 leading-relaxed">
+                        <strong>6G (IMT-2030)</strong> is currently undergoing formal global standardization by the ITU-R and 3GPP (Releases 20–21) with commercial rollout targeted around <strong>2030</strong>. In contrast, <strong>7G has no official standards body, frequency allocation, or hardware specification</strong>—it represents visionary academic concepts and long-horizon wireless research for the 2040s and beyond.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- 6G Card: Active Standardization & Engineering R&D -->
+            <div class="bg-white border-2 border-cyan-500/30 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-100 text-cyan-800">
+                        ACTIVE R&amp;D • ITU-R IMT-2030
+                    </span>
+                    <span class="font-mono text-xs text-slate-500">Target: ~2030</span>
+                </div>
+                
+                <h3 class="text-2xl font-extrabold text-slate-900">6G: AI-Native &amp; Sub-Terahertz Intelligence</h3>
+                <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                    6G shifts wireless networks from mere data pipes into distributed neural-sensing fabrics capable of sub-millisecond tactile feedback and centimeter-level spatial awareness.
+                </p>
+
+                <div class="mt-6 space-y-4">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                            <span class="text-cyan-600 font-mono">01.</span> Sub-Terahertz (0.1 – 10 THz) Spectrum
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">Unlocks massive contiguous bandwidths enabling theoretical peak rates up to 1 Tbps for holographic telepresence and uncompressed XR.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                            <span class="text-cyan-600 font-mono">02.</span> Reconfigurable Intelligent Surfaces (RIS)
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">Programmable metasurface smart walls that dynamically reflect and focus high-frequency waves around physical obstacles without extra power-hungry transmitters.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                            <span class="text-cyan-600 font-mono">03.</span> Joint Communication &amp; Sensing (JCAS)
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">Radio signals simultaneously transmit data and act as high-resolution radar to map environments, detect gestures, and guide autonomous robotics.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                            <span class="text-cyan-600 font-mono">04.</span> Integrated Non-Terrestrial Networks (NTN)
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">Native 3D coverage uniting terrestrial towers, High-Altitude Platform Stations (HAPS), and Low-Earth Orbit (LEO) satellite constellations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7G Card: Speculative Future Possibilities -->
+            <div class="bg-white border-2 border-purple-500/30 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-purple-100 text-purple-800">
+                        SPECULATIVE CONCEPT • PRE-STANDARD
+                    </span>
+                    <span class="font-mono text-xs text-slate-500">Horizon: 2040s+</span>
+                </div>
+                
+                <h3 class="text-2xl font-extrabold text-slate-900">7G: Space-Roaming, Quantum &amp; Bio-Optical Mesh</h3>
+                <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                    While undefined by standards bodies, telecommunications researchers envision 7G as solving global roaming borders, quantum security, and biological/molecular connectivity.
+                </p>
+
+                <div class="mt-6 space-y-4">
+                    <div class="p-4 rounded-xl bg-purple-50/50 border border-purple-200/70">
+                        <div class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                            <span class="text-purple-600 font-mono">01.</span> Seamless Space-Roaming &amp; Orbital Mesh
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">Unified global space-terrestrial roaming where inter-satellite laser links eliminate carrier boundaries across oceans, poles, and orbital habitats.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-purple-50/50 border border-purple-200/70">
+                        <div class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                            <span class="text-purple-600 font-mono">02.</span> Quantum Key Distribution (QKD) &amp; Quantum Internet
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">Hardware-level unhackable encryption via quantum entanglement over satellite-to-ground optical channels, defending against post-quantum cyber threats.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-purple-50/50 border border-purple-200/70">
+                        <div class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                            <span class="text-purple-600 font-mono">03.</span> Optical Wireless (Li-Fi) &amp; THz-to-Optical Convergence
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">Ultra-dense indoor visible-light and infrared laser cells delivering multi-terabit interference-free links where RF spectrum is saturated.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-purple-50/50 border border-purple-200/70">
+                        <div class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                            <span class="text-purple-600 font-mono">04.</span> Internet of Bio-Nano Things &amp; Neural Interfaces
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">Speculative ultra-low-power molecular and nanophotonic links connecting implantable medical sensors and high-bandwidth Brain-Computer Interfaces (BCIs).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE KNOWLEDGE CHECK & REFERENCES -->
+    <section id="quiz" class="py-14 sm:py-20 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                
+                <!-- Interactive 5-Question Quiz (7 cols) -->
+                <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-600">Conceptual Understanding</span>
+                        <span id="quizScoreBadge" class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">Score: 0 / 5</span>
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Telecom Literacy Self-Check</h2>
+                    <p class="text-sm text-slate-600 mt-1 mb-6">Test your grasp of wireless generations, switching architectures, and future R&amp;D boundaries.</p>
+
+                    <div id="quizContainer" class="space-y-6">
+                        <!-- Quiz questions injected via JS -->
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-slate-200 flex items-center justify-between">
+                        <button id="resetQuizBtn" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors">
+                            Reset Quiz
+                        </button>
+                        <span id="quizFeedbackSummary" class="text-xs font-mono text-slate-500">Select an answer for each question above.</span>
+                    </div>
+                </div>
+
+                <!-- Verified References & Standards Bibliography (5 cols) -->
+                <div id="references" class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-600">Verified Sources</span>
+                        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Standards &amp; Academic References</h2>
+                        <p class="text-sm text-slate-600 mt-1 mb-5">
+                            Technical specifications and projections on this platform align with international telecommunications standards bodies:
+                        </p>
+
+                        <ul class="space-y-3.5 text-xs sm:text-sm text-slate-700">
+                            <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <div class="font-bold text-slate-900">1. ITU-R Framework for IMT-2030 (6G)</div>
+                                <p class="text-slate-600 text-xs mt-1">International Telecommunication Union, <em>Recommendation ITU-R M.2160</em>: "Framework and overall objectives of the future development of IMT for 2030 and beyond."</p>
+                            </li>
+                            <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <div class="font-bold text-slate-900">2. 3GPP Specifications (Releases 99 to 19/20)</div>
+                                <p class="text-slate-600 text-xs mt-1">3rd Generation Partnership Project — Technical specifications covering UMTS (3G), LTE/LTE-Advanced (4G), 5G NR, and 5G-Advanced.</p>
+                            </li>
+                            <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <div class="font-bold text-slate-900">3. IEEE Communications Society (6G &amp; THz Research)</div>
+                                <p class="text-slate-600 text-xs mt-1">Saad, W., Bennis, M., &amp; Chen, M. (2020). <em>"A Vision of 6G Wireless Systems: Applications, Trends, Technologies, and Open Research Problems,"</em> IEEE Network.</p>
+                            </li>
+                            <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <div class="font-bold text-slate-900">4. Beyond-6G &amp; 7G Conceptual Surveys</div>
+                                <p class="text-slate-600 text-xs mt-1">IEEE Access &amp; Wireless Communications literature on Space-Air-Ground Integrated Networks (SAGIN), Quantum Key Distribution (QKD), and Optical Wireless (Li-Fi).</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200 text-xs text-slate-500 font-mono">
+                        Academic Activity 1 • Evolution of Wireless Communication (1G–7G)
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian text-slate-400 py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                <span class="font-bold text-slate-200">SPECTRUM PULSE</span>
+                <span>• Interactive Wireless Communication Observatory</span>
+            </div>
+            <div class="font-mono text-slate-500">
+                1G (1980s) → 5G (Commercial) → 6G (IMT-2030 R&amp;D) → 7G (Speculative)
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Data & Interactive Logic -->
+    <script>
+        /**
+         * Comprehensive, technically accurate dataset for 1G through 7G.
+         * Clearly differentiates commercial standards (1G-5G), R&D (6G), and speculative concepts (7G).
+         */
+        const GENERATIONS = [
+            {
+                id: '1G',
+                shortName: '1G',
+                fullName: 'First Generation (Analog Cellular)',
+                era: '1979 – 1980s',
+                statusType: 'commercial',
+                statusLabel: 'Established (Legacy)',
+                badgeClasses: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+                accentColor: '#F59E0B',
+                standards: 'AMPS, NMT, TACS',
+                frequency: '800 MHz – 900 MHz',
+                peakRateText: '2.4 kbps',
+                peakRateMbps: 0.0024,
+                latency: '500 – 1,000 ms',
+                coreTech: 'Analog FM / FDMA (Circuit-Switched)',
+                modulationWave: 'Analog Frequency Modulation (FM)',
+                waveFreqFactor: 1.2,
+                waveAmplitude: 0.72,
+                waveHarmonics: 0,
+                summary: 'Introduced mobile voice telephony by dividing geographic regions into cellular base stations with frequency reuse, replacing bulky car-bound radio telephones.',
+                features: [
+                    'First commercial automated cellular networks (NTT Japan 1979, AMPS USA 1983).',
+                    'Frequency Division Multiple Access (FDMA) assigned each call a dedicated analog radio channel.',
+                    'Basic cell-to-cell handoff capability while moving across coverage zones.'
+                ],
+                advantages: [
+                    'Enabled untethered mobile voice calls for the first time in consumer history.',
+                    'Simple analog transceiver architecture with wide macro-cell coverage.'
+                ],
+                limitations: [
+                    'Zero encryption—anyone with a radio scanner could eavesdrop on calls.',
+                    'No native data or SMS support; severe static, crosstalk, and poor spectral efficiency.',
+                    'Incompatible regional standards prevented international roaming.'
+                ],
+                applications: [
+                    'Mobile analog voice calls for business executives and emergency services.',
+                    'Early brick-style portable phones (e.g., Motorola DynaTAC).'
+                ]
+            },
+            {
+                id: '2G',
+                shortName: '2G',
+                fullName: 'Second Generation (Digital Cellular)',
+                era: '1991 – 1990s',
+                statusType: 'commercial',
+                statusLabel: 'Established (Legacy)',
+                badgeClasses: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+                accentColor: '#F59E0B',
+                standards: 'GSM, IS-95 (cdmaOne), GPRS/EDGE (2.5G)',
+                frequency: '900 MHz & 1800 / 1900 MHz',
+                peakRateText: '64 kbps (up to 384 kbps EDGE)',
+                peakRateMbps: 0.384,
+                latency: '300 – 600 ms',
+                coreTech: 'Digital TDMA & CDMA / Circuit + Packet (GPRS)',
+                modulationWave: 'Digital GMSK (TDMA / CDMA)',
+                waveFreqFactor: 2.4,
+                waveAmplitude: 0.65,
+                waveHarmonics: 1,
+                summary: 'Transitioned cellular radio from analog to digital encoding, introducing encrypted calls, SIM cards, SMS text messaging, and early packet data via GPRS/EDGE.',
+                features: [
+                    'Digital voice compression boosted network capacity and call clarity.',
+                    'Introduction of SIM (Subscriber Identity Module) cards enabling international roaming.',
+                    '2.5G (GPRS) and 2.75G (EDGE) added always-on packet-switched mobile internet.'
+                ],
+                advantages: [
+                    'End-to-end digital encryption eliminated casual analog eavesdropping.',
+                    'Lower transmit power extended handset battery life dramatically.',
+                    'Birth of the global SMS and MMS messaging economy.'
+                ],
+                limitations: [
+                    'Data rates too slow for rich multimedia, video streaming, or modern web browsing.',
+                    'Strong digital signals required dense tower placement in rural areas.'
+                ],
+                applications: [
+                    'SMS text messaging, digital voice telephony, and basic WAP mobile web.',
+                    'Early M2M (Machine-to-Machine) telemetry like smart utility meters and POS terminals.'
+                ]
+            },
+            {
+                id: '3G',
+                shortName: '3G',
+                fullName: 'Third Generation (Mobile Broadband)',
+                era: '2001 – 2000s',
+                statusType: 'commercial',
+                statusLabel: 'Established (Phasing Out)',
+                badgeClasses: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+                accentColor: '#F59E0B',
+                standards: 'ITU IMT-2000, UMTS/WCDMA, CDMA2000, HSPA+',
+                frequency: '850 / 900 / 1900 / 2100 MHz',
+                peakRateText: '2 Mbps (up to 42 Mbps HSPA+)',
+                peakRateMbps: 42,
+                latency: '100 – 200 ms',
+                coreTech: 'WCDMA / Packet-Switched Core',
+                modulationWave: 'Spread-Spectrum WCDMA / QAM',
+                waveFreqFactor: 4.0,
+                waveAmplitude: 0.68,
+                waveHarmonics: 2,
+                summary: 'Harmonized global standards under ITU IMT-2000 to deliver true mobile broadband, catalyzing the smartphone revolution and app ecosystems.',
+                features: [
+                    'Wideband CDMA (WCDMA) allowed multiple users to share wide 5 MHz channels simultaneously.',
+                    'High-Speed Packet Access (HSPA/HSPA+) pushed downlink speeds into tens of megabits.',
+                    'Simultaneous voice and high-speed data sessions.'
+                ],
+                advantages: [
+                    'Made mobile web browsing, GPS navigation, and video calling practical on handhelds.',
+                    'Unified global roaming frameworks across Europe, Asia, and the Americas.'
+                ],
+                limitations: [
+                    'High spectrum licensing costs and infrastructure upgrade expenses for carriers.',
+                    'Higher power consumption compared to 2G voice-only handsets.',
+                    'Struggled with heavy HD video congestion as smartphone adoption exploded.'
+                ],
+                applications: [
+                    'Early smartphones (iPhone 3G, Android), mobile app stores, and turn-by-turn GPS.',
+                    'Mobile video calls, music streaming, and portable USB broadband dongles.'
+                ]
+            },
+            {
+                id: '4G',
+                shortName: '4G',
+                fullName: 'Fourth Generation (All-IP LTE Broadband)',
+                era: '2009 – 2010s',
+                statusType: 'commercial',
+                statusLabel: 'Established Commercial',
+                badgeClasses: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+                accentColor: '#F59E0B',
+                standards: 'ITU IMT-Advanced, 3GPP LTE / LTE-Advanced',
+                frequency: '600 MHz – 2.6 GHz (Sub-3 GHz)',
+                peakRateText: '100 Mbps – 1 Gbps (LTE-A)',
+                peakRateMbps: 1000,
+                latency: '30 – 50 ms',
+                coreTech: 'OFDMA / SC-FDMA / MIMO / All-IP EPC',
+                modulationWave: 'OFDMA Multi-Carrier + 256-QAM',
+                waveFreqFactor: 6.2,
+                waveAmplitude: 0.72,
+                waveHarmonics: 3,
+                summary: 'Eliminated legacy circuit-switching in favor of a flat All-IP packet architecture powered by OFDMA and MIMO, enabling the modern gig economy and HD streaming.',
+                features: [
+                    'Orthogonal Frequency-Division Multiple Access (OFDMA) resisted multipath fading and boosted spectral efficiency.',
+                    'Multiple-Input Multiple-Output (MIMO) antennas and Carrier Aggregation combined multiple bands.',
+                    'Voice over LTE (VoLTE) treated voice calls as prioritized IP data packets.'
+                ],
+                advantages: [
+                    'True mobile HD/4K video streaming, cloud computing, and low-lag mobile gaming.',
+                    'Simplified flat IP core reduced network latency by over 70% compared to 3G.'
+                ],
+                limitations: [
+                    'Not optimized for massive IoT density (millions of ultra-low-power sensors per km²).',
+                    'Latency (~30–50 ms) still too high for tactile robotics or autonomous vehicle coordination.'
+                ],
+                applications: [
+                    'HD/4K mobile video (YouTube, Netflix), ride-sharing apps, and mobile banking.',
+                    'High-speed mobile hotspots and nationwide broadband connectivity.'
+                ]
+            },
+            {
+                id: '5G',
+                shortName: '5G',
+                fullName: 'Fifth Generation (New Radio & Ultra-Reliable IoT)',
+                era: '2019 – Present',
+                statusType: 'commercial',
+                statusLabel: 'Established Commercial',
+                badgeClasses: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+                accentColor: '#06B6D4',
+                standards: 'ITU IMT-2020, 3GPP Releases 15–18 (5G NR)',
+                frequency: 'Sub-6 GHz (FR1) & mmWave 24–100 GHz (FR2)',
+                peakRateText: '10 – 20 Gbps',
+                peakRateMbps: 20000,
+                latency: '1 – 4 ms (URLLC)',
+                coreTech: '5G NR, Massive MIMO, Beamforming, Network Slicing',
+                modulationWave: 'Flexible Numerology OFDMA + Massive MIMO',
+                waveFreqFactor: 9.0,
+                waveAmplitude: 0.78,
+                waveHarmonics: 4,
+                summary: 'Engineered around three pillars: Enhanced Mobile Broadband (eMBB), Ultra-Reliable Low-Latency Communications (URLLC), and Massive Machine-Type Communications (mMTC).',
+                features: [
+                    'Millimeter-wave (mmWave) spectrum unlocks wide 400 MHz channels for multi-gigabit speeds.',
+                    'Massive MIMO (64T64R+ antenna arrays) with 3D digital beamforming focuses energy directly at users.',
+                    'Cloud-native 5G Core with Network Slicing creates isolated virtual networks on shared hardware.'
+                ],
+                advantages: [
+                    'Millisecond-class latency supports industrial automation and real-time cloud gaming.',
+                    'Supports up to 1 million connected IoT devices per square kilometer.'
+                ],
+                limitations: [
+                    'mmWave signals suffer high atmospheric attenuation and cannot easily penetrate walls or foliage.',
+                    'Requires ultra-dense small-cell deployments, increasing capital expenditure.'
+                ],
+                applications: [
+                    'Smart factories (Industry 4.0), autonomous logistics, and remote robotic surgery trials.',
+                    'Fixed Wireless Access (FWA) home broadband and cloud AR/VR streaming.'
+                ]
+            },
+            {
+                id: '6G',
+                shortName: '6G',
+                fullName: 'Sixth Generation (AI-Native & Sub-THz Intelligence)',
+                era: 'Projected ~2030',
+                statusType: 'research',
+                statusLabel: 'In Standardization / R&D',
+                badgeClasses: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+                accentColor: '#22D3EE',
+                standards: 'ITU-R IMT-2030 Framework, 3GPP Rel-20/21 (In Progress)',
+                frequency: 'Sub-THz (100 GHz – 300 GHz) & THz (up to 10 THz)',
+                peakRateText: '100 Gbps – 1 Tbps (Target)',
+                peakRateMbps: 1000000,
+                latency: '0.1 – 1 ms (Sub-millisecond)',
+                coreTech: 'AI-Native Air Interface, RIS, JCAS, LEO-NTN Integration',
+                modulationWave: 'AI-Optimized Waveform + Sub-THz Beamforming',
+                waveFreqFactor: 13.5,
+                waveAmplitude: 0.82,
+                waveHarmonics: 5,
+                summary: 'Currently in active global research and ITU-R IMT-2030 standardization, 6G fuses terrestrial and satellite networks with AI-native radio control and integrated radar sensing.',
+                features: [
+                    'AI-Native PHY/MAC layers where neural networks dynamically design modulation and coding in real time.',
+                    'Reconfigurable Intelligent Surfaces (RIS) turn walls into smart programmable radio mirrors.',
+                    'Joint Communication and Sensing (JCAS) turns every base station into a high-precision 3D sensor.'
+                ],
+                advantages: [
+                    '10x–50x jump in peak throughput enables true real-time volumetric holograms.',
+                    'Ubiquitous 3D coverage combining ground cells, drones (HAPS), and LEO satellites.'
+                ],
+                limitations: [
+                    'Severe free-space path loss and molecular absorption at Terahertz frequencies.',
+                    'High semiconductor power consumption and thermal dissipation challenges in THz transceivers.'
+                ],
+                applications: [
+                    'Holographic telepresence, Tactile Internet, and real-time city-scale Digital Twins.',
+                    'Autonomous swarm robotics and centimeter-accurate indoor/outdoor positioning.'
+                ]
+            },
+            {
+                id: '7G',
+                shortName: '7G',
+                fullName: 'Seventh Generation (Space-Quantum & Bio-Optical Concept)',
+                era: 'Speculative 2040s+',
+                statusType: 'speculative',
+                statusLabel: 'Speculative Future Concept',
+                badgeClasses: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+                accentColor: '#A855F7',
+                standards: 'None Established (Conceptual / Academic Vision)',
+                frequency: 'THz, Optical / Visible Light (Li-Fi 400–800 THz) & Quantum',
+                peakRateText: '1 – 10+ Tbps (Theoretical)',
+                peakRateMbps: 10000000,
+                latency: '< 0.1 ms (Deterministic)',
+                coreTech: 'Space-Mesh Roaming, Quantum Key Distribution (QKD), Li-Fi',
+                modulationWave: 'Hybrid Quantum-Optical / Photonic Mesh',
+                waveFreqFactor: 18.5,
+                waveAmplitude: 0.88,
+                waveHarmonics: 6,
+                summary: 'A speculative long-horizon paradigm (not yet defined by 3GPP or ITU) exploring seamless orbital space roaming, quantum-secured communications, and bio-nano interfaces.',
+                features: [
+                    'Borderless global space-roaming unifying inter-satellite laser meshes with terrestrial cells.',
+                    'Quantum Key Distribution (QKD) and entanglement-assisted links for physics-guaranteed security.',
+                    'Convergence of RF, Optical Wireless (Li-Fi), and molecular/nanophotonic communication.'
+                ],
+                advantages: [
+                    'Zero dead zones anywhere on Earth, oceans, aviation routes, or low-Earth orbit.',
+                    'Post-quantum cryptographic resilience and ultra-dense interference-free optical cells.'
+                ],
+                limitations: [
+                    'No formal international standardization, spectrum allocation, or commercial roadmap exists today.',
+                    'Requires breakthroughs in room-temperature quantum repeaters and photonic miniaturization.'
+                ],
+                applications: [
+                    'Brain-Computer Interface (BCI) high-bandwidth neural telemetry and cognitive cloud links.',
+                    'Internet of Bio-Nano Things (IoBNT) for cellular-level medical diagnostics and autonomous space ecosystems.'
+                ]
+            }
+        ];
+
+        // State variables
+        let activeGenId = '5G';
+        let activeCompareA = '4G';
+        let activeCompareB = '5G';
+        let selectedPayloadMB = 50;
+        let raceInterval = null;
+
+        // ==========================================
+        // 1. LIVE ELECTROMAGNETIC WAVE CANVAS LAB
+        // ==========================================
+        const canvas = document.getElementById('spectrumCanvas');
+        const ctx = canvas.getContext('2d');
+        let phase = 0;
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawWaveform() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const width = rect.width;
+            const height = rect.height;
+            const centerY = height / 2;
+            const gen = GENERATIONS.find(g => g.id === activeGenId) || GENERATIONS[4];
+
+            ctx.clearRect(0, 0, width, height);
+
+            // Subtle horizontal centerline & oscilloscope grid
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(width, centerY);
+            ctx.stroke();
+
+            // Draw secondary harmonic / MIMO spatial streams
+            const streams = gen.waveHarmonics + 1;
+            for (let s = 0; s < streams; s++) {
+                ctx.beginPath();
+                const alpha = s === 0 ? 0.95 : Math.max(0.15, 0.45 - s * 0.06);
+                ctx.strokeStyle = gen.accentColor;
+                ctx.globalAlpha = alpha;
+                ctx.lineWidth = s === 0 ? 2.6 : 1.3;
+
+                const freqMultiplier = gen.waveFreqFactor * (1 + s * 0.18);
+                const amp = (height * 0.34) * gen.waveAmplitude * (1 - s * 0.1);
+                const streamPhaseOffset = s * 0.9;
+
+                for (let x = 0; x <= width; x += 2) {
+                    const normX = x / width;
+                    // Window taper at edges for clean oscilloscope look
+                    const envelope = Math.sin(normX * Math.PI);
+                    let yOffset = 0;
+
+                    if (gen.id === '1G') {
+                        // Continuous analog FM modulation
+                        const fmMod = Math.sin(normX * 6 + phase * 0.5) * 1.8;
+                        yOffset = Math.sin(normX * Math.PI * 2 * freqMultiplier + phase + fmMod) * amp * envelope;
+                    } else if (gen.id === '2G' || gen.id === '3G') {
+                        // Digital carrier with phase shifts
+                        const carrier = Math.sin(normX * Math.PI * 2 * freqMultiplier + phase + streamPhaseOffset);
+                        const digitalEnvelope = Math.sign(Math.sin(normX * 14 - phase * 0.7)) * 0.25 + 0.75;
+                        yOffset = carrier * amp * envelope * digitalEnvelope;
+                    } else if (gen.id === '4G' || gen.id === '5G') {
+                        // Multi-carrier OFDMA synthesis
+                        const c1 = Math.sin(normX * Math.PI * 2 * freqMultiplier + phase + streamPhaseOffset);
+                        const c2 = 0.45 * Math.cos(normX * Math.PI * 2 * (freqMultiplier * 1.5) - phase * 1.3);
+                        yOffset = (c1 + c2) * 0.7 * amp * envelope;
+                    } else {
+                        // 6G / 7G Sub-THz & Quantum-Optical packet bursts
+                        const carrier = Math.sin(normX * Math.PI * 2 * freqMultiplier + phase * 1.4 + streamPhaseOffset);
+                        const packetPulse = Math.pow(Math.sin(normX * Math.PI * 3 - phase * 0.4), 2);
+                        yOffset = carrier * amp * envelope * (0.45 + 0.55 * packetPulse);
+                    }
+
+                    const y = centerY + yOffset;
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
+
+            // Draw quantum/photonic nodes for 6G & 7G
+            if (gen.id === '6G' || gen.id === '7G') {
+                ctx.globalAlpha = 0.85;
+                const nodeCount = gen.id === '7G' ? 14 : 8;
+                for (let i = 1; i < nodeCount; i++) {
+                    const nx = (width / nodeCount) * i;
+                    const ny = centerY + Math.sin((nx / width) * Math.PI * 2 * gen.waveFreqFactor + phase * 1.4) * (height * 0.24) * Math.sin((nx / width) * Math.PI);
+                    ctx.fillStyle = gen.id === '7G' ? '#E879F9' : '#22D3EE';
+                    ctx.beginPath();
+                    ctx.arc(nx, ny, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            ctx.globalAlpha = 1;
+            phase += 0.045;
+            requestAnimationFrame(drawWaveform);
+        }
+
+        function updateWaveTelemetry(genId) {
+            const gen = GENERATIONS.find(g => g.id === genId);
+            if (!gen) return;
+
+            const badge = document.getElementById('waveBadge');
+            badge.textContent = gen.statusLabel.toUpperCase();
+            badge.className = `px-2.5 py-0.5 rounded text-xs font-mono font-bold border ${gen.badgeClasses}`;
+
+            document.getElementById('waveGenTitle').textContent = `${gen.shortName} — ${gen.fullName.split('(')[1].replace(')', '')}`;
+            document.getElementById('waveModulation').textContent = gen.modulationWave;
+            document.getElementById('canvasFreq').textContent = gen.frequency;
+            document.getElementById('canvasRate').textContent = gen.peakRateText;
+            document.getElementById('canvasLatency').textContent = gen.latency;
+
+            // Update Wave Selector buttons
+            document.querySelectorAll('.wave-gen-btn').forEach(btn => {
+                const isSelected = btn.dataset.gen === genId;
+                if (isSelected) {
+                    btn.className = 'wave-gen-btn py-2 px-1 rounded-lg font-mono text-xs sm:text-sm font-bold bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/30 transition-all scale-105';
+                } else {
+                    btn.className = 'wave-gen-btn py-2 px-1 rounded-lg font-mono text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 transition-all';
+                }
+            });
+        }
+
+        // ==========================================
+        // 2. TIMELINE & GENERATION EXPLORER RENDER
+        // ==========================================
+        function renderTimelineNodes() {
+            const container = document.getElementById('timelineNodes');
+            container.innerHTML = GENERATIONS.map(gen => {
+                const isSelected = gen.id === activeGenId;
+                let dotColor = 'bg-amber-500';
+                if (gen.statusType === 'research') dotColor = 'bg-cyan-500';
+                if (gen.statusType === 'speculative') dotColor = 'bg-purple-500';
+
+                return `
+                    <button onclick="selectGeneration('${gen.id}')" 
+                        class="text-left p-3 rounded-xl border transition-all flex flex-col justify-between ${
+                            isSelected 
+                            ? 'bg-slate-900 text-white border-slate-900 shadow-md ring-2 ring-cyan-500/40' 
+                            : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'
+                        }">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="font-extrabold text-base sm:text-lg ${isSelected ? 'text-cyan-400' : 'text-slate-900'}">${gen.shortName}</span>
+                            <span class="w-2.5 h-2.5 rounded-full ${dotColor}"></span>
+                        </div>
+                        <div class="font-mono text-[11px] mt-1 ${isSelected ? 'text-slate-300' : 'text-slate-500'}">${gen.era}</div>
+                        <div class="text-[11px] font-medium truncate mt-0.5 ${isSelected ? 'text-slate-200' : 'text-slate-600'}">
+                            ${gen.peakRateText.split('(')[0].trim()}
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function createGenerationCardHTML(gen) {
+            let statusPillStyle = 'bg-amber-100 text-amber-800 border-amber-300';
+            if (gen.statusType === 'research') statusPillStyle = 'bg-cyan-100 text-cyan-800 border-cyan-300';
+            if (gen.statusType === 'speculative') statusPillStyle = 'bg-purple-100 text-purple-800 border-purple-300';
+
+            return `
+                <article class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+                    <!-- Top Header Banner -->
+                    <div class="bg-slate-900 text-white p-6 sm:p-8 border-b border-slate-800">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                            <div class="flex items-center gap-3">
+                                <span class="px-3.5 py-1 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-lg sm:text-xl font-mono">${gen.shortName}</span>
+                                <span class="font-mono text-xs sm:text-sm text-slate-300">${gen.era}</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold border ${statusPillStyle}">
+                                ${gen.statusLabel}
+                            </span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white">${gen.fullName}</h3>
+                        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-4xl leading-relaxed">${gen.summary}</p>
+
+                        <!-- 4 Key Technical Telemetry Tiles -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-6">
+                            <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-3.5">
+                                <div class="font-mono text-[11px] text-slate-400 uppercase">Operating Frequency</div>
+                                <div class="font-mono text-sm font-bold text-white mt-1">${gen.frequency}</div>
+                            </div>
+                            <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-3.5">
+                                <div class="font-mono text-[11px] text-slate-400 uppercase">Peak Data Rate</div>
+                                <div class="font-mono text-sm font-bold text-cyan-400 mt-1">${gen.peakRateText}</div>
+                            </div>
+                            <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-3.5">
+                                <div class="font-mono text-[11px] text-slate-400 uppercase">Typical Latency</div>
+                                <div class="font-mono text-sm font-bold text-emerald-400 mt-1">${gen.latency}</div>
+                            </div>
+                            <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-3.5">
+                                <div class="font-mono text-[11px] text-slate-400 uppercase">Standards &amp; Access</div>
+                                <div class="font-mono text-xs font-semibold text-amber-300 mt-1">${gen.standards}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Deep-Dive 4-Quadrant Grid -->
+                    <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Key Features -->
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h4 class="font-bold text-slate-900 text-base flex items-center gap-2 mb-3">
+                                <span class="w-6 h-6 rounded-lg bg-cyan-500/15 text-cyan-700 flex items-center justify-center font-mono text-xs font-bold">⚡</span>
+                                Key Architectural Features
+                            </h4>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                ${gen.features.map(item => `<li class="flex items-start gap-2"><span class="text-cyan-600 font-bold mt-0.5">•</span><span>${item}</span></li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <!-- Real-World / Envisioned Applications -->
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h4 class="font-bold text-slate-900 text-base flex items-center gap-2 mb-3">
+                                <span class="w-6 h-6 rounded-lg bg-blue-500/15 text-blue-700 flex items-center justify-center font-mono text-xs font-bold">🌐</span>
+                                ${gen.statusType === 'commercial' ? 'Real-World Applications' : 'Envisioned Future Applications'}
+                            </h4>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                ${gen.applications.map(item => `<li class="flex items-start gap-2"><span class="text-blue-600 font-bold mt-0.5">•</span><span>${item}</span></li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <!-- Advantages -->
+                        <div class="p-5 rounded-xl bg-emerald-50/50 border border-emerald-200/70">
+                            <h4 class="font-bold text-emerald-950 text-base flex items-center gap-2 mb-3">
+                                <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-700 flex items-center justify-center font-mono text-xs font-bold">✓</span>
+                                Major Improvements &amp; Advantages
+                            </h4>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                ${gen.advantages.map(item => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold mt-0.5">+</span><span>${item}</span></li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <!-- Limitations -->
+                        <div class="p-5 rounded-xl bg-rose-50/50 border border-rose-200/70">
+                            <h4 class="font-bold text-rose-950 text-base flex items-center gap-2 mb-3">
+                                <span class="w-6 h-6 rounded-lg bg-rose-500/20 text-rose-700 flex items-center justify-center font-mono text-xs font-bold">!</span>
+                                Technical Limitations &amp; Bottlenecks
+                            </h4>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                ${gen.limitations.map(item => `<li class="flex items-start gap-2"><span class="text-rose-600 font-bold mt-0.5">–</span><span>${item}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function selectGeneration(genId) {
+            activeGenId = genId;
+            renderTimelineNodes();
+            updateWaveTelemetry(genId);
+            const gen = GENERATIONS.find(g => g.id === genId);
+            document.getElementById('singleGenDashboard').innerHTML = createGenerationCardHTML(gen);
+        }
+
+        function renderAllGensFeed() {
+            document.getElementById('allGensFeed').innerHTML = GENERATIONS.map(gen => createGenerationCardHTML(gen)).join('');
+        }
+
+        // ==========================================
+        // 3. COMPARISON ENGINE & DOWNLOAD RACE
+        // ==========================================
+        function initComparisonSelectors() {
+            const selA = document.getElementById('compareGenA');
+            const selB = document.getElementById('compareGenB');
+            const optionsHTML = GENERATIONS.map(g => `<option value="${g.id}">${g.shortName} (${g.era})</option>`).join('');
+            selA.innerHTML = optionsHTML;
+            selB.innerHTML = optionsHTML;
+            selA.value = activeCompareA;
+            selB.value = activeCompareB;
+
+            selA.addEventListener('change', (e) => {
+                activeCompareA = e.target.value;
+                renderHeadToHead();
+            });
+            selB.addEventListener('change', (e) => {
+                activeCompareB = e.target.value;
+                renderHeadToHead();
+            });
+
+            renderHeadToHead();
+        }
+
+        function renderHeadToHead() {
+            const genA = GENERATIONS.find(g => g.id === activeCompareA);
+            const genB = GENERATIONS.find(g => g.id === activeCompareB);
+            const ratio = genB.peakRateMbps / genA.peakRateMbps;
+            const formattedRatio = ratio >= 1 
+                ? `${ratio >= 1000 ? ratio.toLocaleString() : ratio.toFixed(1)}× faster` 
+                : `${(1 / ratio).toFixed(1)}× slower`;
+
+            document.getElementById('headToHeadResult').innerHTML = `
+                <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+                    <div class="font-mono text-xs text-slate-400">PEAK THROUGHPUT JUMP</div>
+                    <div class="text-lg font-extrabold text-cyan-400 mt-0.5">${genB.shortName} is ${formattedRatio} than ${genA.shortName}</div>
+                    <div class="font-mono text-xs text-slate-300 mt-1">${genA.peakRateText} → ${genB.peakRateText}</div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="font-mono text-slate-400">${genA.shortName} LATENCY</div>
+                        <div class="font-mono font-bold text-white mt-1">${genA.latency}</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="font-mono text-slate-400">${genB.shortName} LATENCY</div>
+                        <div class="font-mono font-bold text-emerald-400 mt-1">${genB.latency}</div>
+                    </div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs">
+                    <div class="font-mono text-slate-400 mb-1">ARCHITECTURE EVOLUTION</div>
+                    <div class="text-slate-300"><strong class="text-white">${genA.shortName}:</strong> ${genA.coreTech}</div>
+                    <div class="text-cyan-300 mt-1"><strong class="text-white">${genB.shortName}:</strong> ${genB.coreTech}</div>
+                </div>
+            `;
+        }
+
+        function formatTransferDuration(seconds) {
+            if (seconds < 0.001) return `${(seconds * 1000000).toFixed(1)} µs (Instant)`;
+            if (seconds < 1) return `${(seconds * 1000).toFixed(1)} ms`;
+            if (seconds < 60) return `${seconds.toFixed(2)} sec`;
+            if (seconds < 3600) return `${(seconds / 60).toFixed(1)} min`;
+            if (seconds < 86400) return `${(seconds / 3600).toFixed(1)} hrs`;
+            return `${(seconds / 86400).toFixed(1)} days`;
+        }
+
+        function renderRaceBars(animate = false) {
+            const container = document.getElementById('raceBarsContainer');
+            const totalMegabits = selectedPayloadMB * 8; // Convert MB to Megabits
+
+            container.innerHTML = GENERATIONS.map(gen => {
+                const realSeconds = totalMegabits / gen.peakRateMbps;
+                const formattedTime = formatTransferDuration(realSeconds);
+                
+                // Visual log-scaled animation duration (between 0.25s and 4.5s) so users can see the race clearly
+                const visualDuration = Math.min(4.5, Math.max(0.25, Math.log10(realSeconds + 1) * 0.95));
+                
+                let barColor = 'bg-amber-500';
+                if (gen.id === '5G') barColor = 'bg-cyan-400';
+                if (gen.id === '6G') barColor = 'bg-blue-400';
+                if (gen.id === '7G') barColor = 'bg-purple-400';
+
+                return `
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 sm:p-3">
+                        <div class="flex items-center justify-between text-xs font-mono mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-white">${gen.shortName}</span>
+                                <span class="text-slate-400 hidden sm:inline">(${gen.peakRateText.split('(')[0].trim()})</span>
+                            </div>
+                            <span class="font-bold ${gen.id === '7G' ? 'text-purple-300' : 'text-cyan-300'}">${formattedTime}</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="race-bar-fill h-full ${barColor} rounded-full transition-all ease-out"
+                                 style="width: ${animate ? '0%' : '100%'}; transition-duration: ${visualDuration}s;"
+                                 data-target-width="100%">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (animate) {
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        document.querySelectorAll('.race-bar-fill').forEach(bar => {
+                            bar.style.width = bar.dataset.targetWidth;
+                        });
+                    });
+                });
+            }
+        }
+
+        function renderMasterTable(filter = 'all') {
+            const tbody = document.getElementById('masterTableBody');
+            const filtered = GENERATIONS.filter(gen => {
+                if (filter === 'commercial') return gen.statusType === 'commercial';
+                if (filter === 'future') return gen.statusType !== 'commercial';
+                return true;
+            });
+
+            tbody.innerHTML = filtered.map(gen => {
+                let badgeColor = 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+                if (gen.statusType === 'research') badgeColor = 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+                if (gen.statusType === 'speculative') badgeColor = 'bg-purple-500/15 text-purple-300 border-purple-500/30';
+
+                return `
+                    <tr class="hover:bg-slate-800/40 transition-colors">
+                        <td class="py-3.5 px-4 font-mono font-extrabold text-white">${gen.shortName}</td>
+                        <td class="py-3.5 px-4">
+                            <div class="text-xs font-mono text-slate-300">${gen.era}</div>
+                            <span class="inline-block mt-1 px-2 py-0.5 rounded text-[11px] font-mono border ${badgeColor}">${gen.statusLabel}</span>
+                        </td>
+                        <td class="py-3.5 px-4 font-mono text-xs text-slate-300">${gen.frequency}</td>
+                        <td class="py-3.5 px-4 font-mono text-xs font-bold text-cyan-400">${gen.peakRateText}</td>
+                        <td class="py-3.5 px-4 font-mono text-xs text-emerald-400">${gen.latency}</td>
+                        <td class="py-3.5 px-4 text-xs text-slate-300">${gen.coreTech}</td>
+                        <td class="py-3.5 px-4 text-xs text-slate-400">${gen.standards}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 4. INTERACTIVE KNOWLEDGE CHECK QUIZ
+        // ==========================================
+        const QUIZ_QUESTIONS = [
+            {
+                q: '1. Which generation marked the shift from analog FDMA voice circuits to digital encryption and SMS text messaging?',
+                options: ['1G (AMPS)', '2G (GSM / IS-95)', '4G (LTE)', '5G NR'],
+                answer: 1,
+                explanation: '2G introduced digital encoding (TDMA/CDMA), SIM-based authentication, encrypted calls, and Short Message Service (SMS).'
+            },
+            {
+                q: '2. What core radio access technology enabled 4G LTE to eliminate circuit switching and achieve high spectral efficiency?',
+                options: ['Analog Frequency Modulation', 'FDMA', 'OFDMA & MIMO', 'Terahertz Quantum Entanglement'],
+                answer: 2,
+                explanation: '4G LTE adopted Orthogonal Frequency-Division Multiple Access (OFDMA) paired with MIMO antennas over an All-IP packet core.'
+            },
+            {
+                q: '3. Which 5G feature allows operators to create isolated virtual networks with customized latency and bandwidth on shared physical hardware?',
+                options: ['Network Slicing', 'Circuit-Switched Fallback', 'Analog Cell Splitting', 'WAP Protocol'],
+                answer: 0,
+                explanation: '5G Network Slicing partitions a single physical 5G infrastructure into multiple virtual end-to-end networks tailored for eMBB, URLLC, or mMTC.'
+            },
+            {
+                q: '4. What is the function of Reconfigurable Intelligent Surfaces (RIS) being researched for 6G?',
+                options: ['Replacing fiber-optic submarine cables with copper', 'Dynamically reflecting and steering Sub-THz waves around obstacles', 'Converting 6G signals back into 1G analog FM', 'Storing user passwords on SIM cards'],
+                answer: 1,
+                explanation: 'RIS uses programmable metasurfaces to steer and focus high-frequency Sub-THz beams around buildings and blockers with minimal power.'
+            },
+            {
+                q: '5. What is the current official standardization status of 7G wireless communication?',
+                options: ['Commercially deployed worldwide since 2024', 'Finalized under 3GPP Release 15', 'A speculative future concept with no established standard yet', 'Replacing Wi-Fi 6 in all smartphones'],
+                answer: 2,
+                explanation: '7G is currently a speculative future concept explored in academic research (e.g., space-roaming meshes, QKD, Li-Fi) with no formal ITU or 3GPP standard yet.'
+            }
+        ];
+
+        let userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
+                const chosen = userAnswers[qIdx];
+                return `
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90">
+                        <p class="font-bold text-slate-900 text-sm mb-3">${item.q}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${item.options.map((opt, optIdx) => {
+                                let btnStyle = 'bg-white border-slate-300 text-slate-700 hover:border-cyan-500';
+                                if (chosen !== null) {
+                                    if (optIdx === item.answer) {
+                                        btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+                                    } else if (optIdx === chosen && chosen !== item.answer) {
+                                        btnStyle = 'bg-rose-50 border-rose-500 text-rose-900';
+                                    } else {
+                                        btnStyle = 'bg-white border-slate-200 text-slate-400 opacity-75';
+                                    }
+                                }
+                                return `
+                                    <button onclick="answerQuiz(${qIdx}, ${optIdx})" 
+                                        class="text-left px-3.5 py-2.5 rounded-lg border text-xs transition-all ${btnStyle}">
+                                        ${opt}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                        ${chosen !== null ? `
+                            <div class="mt-3 text-xs p-2.5 rounded-lg ${chosen === item.answer ? 'bg-emerald-100/70 text-emerald-900' : 'bg-amber-100/70 text-amber-950'}">
+                                <strong>${chosen === item.answer ? 'Correct!' : 'Review:'}</strong> ${item.explanation}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            const score = userAnswers.reduce((acc, ans, idx) => acc + (ans === QUIZ_QUESTIONS[idx].answer ? 1 : 0), 0);
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            document.getElementById('quizScoreBadge').textContent = `Score: ${score} / ${QUIZ_QUESTIONS.length}`;
+            document.getElementById('quizFeedbackSummary').textContent = answeredCount === QUIZ_QUESTIONS.length 
+                ? `Completed! You scored ${score} out of ${QUIZ_QUESTIONS.length}.` 
+                : `Answered ${answeredCount} of ${QUIZ_QUESTIONS.length} questions.`;
+        }
+
+        function answerQuiz(qIdx, optIdx) {
+            userAnswers[qIdx] = optIdx;
+            renderQuiz();
+        }
+
+        // ==========================================
+        // 5. EVENT LISTENERS & INITIALIZATION
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            // Build Hero Wave Selector Buttons
+            const waveBtnContainer = document.getElementById('waveSelectorBtns');
+            waveBtnContainer.innerHTML = GENERATIONS.map(g => `
+                <button data-gen="${g.id}" onclick="selectGeneration('${g.id}')" class="wave-gen-btn">
+                    ${g.shortName}
+                </button>
+            `).join('');
+
+            // Initialize Canvas
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            requestAnimationFrame(drawWaveform);
+
+            // Initialize Explorer & All-Feed
+            selectGeneration('5G');
+            renderAllGensFeed();
+
+            // View Mode Toggles (Interactive vs. Full Feed)
+            const btnInteractive = document.getElementById('btnViewInteractive');
+            const btnAllFeed = document.getElementById('btnViewAllFeed');
+            const singleDash = document.getElementById('singleGenDashboard');
+            const allFeed = document.getElementById('allGensFeed');
+            const timelineBar = document.getElementById('timelineBarContainer');
+
+            btnInteractive.addEventListener('click', () => {
+                btnInteractive.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all';
+                btnAllFeed.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all';
+                singleDash.classList.remove('hidden');
+                timelineBar.classList.remove('hidden');
+                allFeed.classList.add('hidden');
+            });
+
+            btnAllFeed.addEventListener('click', () => {
+                btnAllFeed.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all';
+                btnInteractive.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all';
+                singleDash.classList.add('hidden');
+                timelineBar.classList.add('hidden');
+                allFeed.classList.remove('hidden');
+            });
+
+            // Initialize Comparison & Download Race
+            initComparisonSelectors();
+            renderRaceBars(false);
+            renderMasterTable('all');
+
+            // Payload Selection Buttons
+            document.querySelectorAll('.payload-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.payload-btn').forEach(b => {
+                        b.className = 'payload-btn text-left p-3 rounded-xl border border-slate-700 bg-slate-900/60 hover:border-slate-500 transition-all';
+                    });
+                    btn.className = 'payload-btn active text-left p-3 rounded-xl border border-cyan-500 bg-cyan-500/10 transition-all';
+                    selectedPayloadMB = parseFloat(btn.dataset.mb);
+                    renderRaceBars(true);
+                });
+            });
+
+            document.getElementById('startRaceBtn').addEventListener('click', () => {
+                renderRaceBars(true);
+            });
+
+            // Master Table Filter Buttons
+            document.querySelectorAll('.table-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.table-filter-btn').forEach(b => {
+                        b.className = 'table-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-300 hover:bg-slate-700';
+                    });
+                    btn.className = 'table-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-cyan-500 text-slate-950';
+                    renderMasterTable(btn.dataset.filter);
+                });
+            });
+
+            // Quiz Init & Reset
+            renderQuiz();
+            document.getElementById('resetQuizBtn').addEventListener('click', () => {
+                userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+                renderQuiz();
+            });
+
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        });
+    </script>
+</body>
+</html>
+```
